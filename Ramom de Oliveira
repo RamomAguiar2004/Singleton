@@ -1,0 +1,47 @@
+class Transporte:
+    def produzir(self):
+        pass
+
+
+class Bicicleta(Transporte):
+    def produzir(self):
+        return "Bicicleta criada com sucesso!"
+
+
+class Onibus(Transporte):
+    def produzir(self):
+        return "Onibus criado com sucesso!"
+
+
+class Trem(Transporte):
+    def produzir(self):
+        return "Trem criado com sucesso!"
+
+
+class FabricaTransporte:
+    def criar_transporte(self, opcao):
+        if opcao.lower() == "bicicleta":
+            return Bicicleta()
+        elif opcao.lower() == "onibus":
+            return Onibus()
+        elif opcao.lower() == "trem":
+            return Trem()
+        else:
+            return None
+
+
+def executar():
+    print("Sistema de Criacao de Transportes")
+    escolha = input("Digite o tipo (bicicleta, onibus, trem): ")
+
+    fabrica = FabricaTransporte()
+    objeto = fabrica.criar_transporte(escolha)
+
+    if objeto is not None:
+        print(objeto.produzir())
+    else:
+        print("Opcao invalida")
+
+
+if __name__ == "__main__":
+    executar()
